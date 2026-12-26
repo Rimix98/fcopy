@@ -1,0 +1,5 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 rimix
+# Nautilus script: cut selected files/folders so the next fcopy paste moves them.
+exec fcopy --cut "$@"

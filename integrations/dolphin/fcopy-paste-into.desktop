@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Service
+ServiceTypes=KonqPopupMenu/Plugin
+MimeType=inode/directory;
+Actions=fcopyPasteInto;
+X-KDE-Priority=TopLevel
+Icon=edit-paste
+
+[Desktop Action fcopyPasteInto]
+Name=Paste with fcopy into this folder
+Icon=edit-paste
+Exec=fcopy -p %f

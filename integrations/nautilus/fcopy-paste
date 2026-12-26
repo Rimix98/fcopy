@@ -1,0 +1,9 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 rimix
+# Nautilus script: paste clipboard files into the folder currently viewed.
+uri=${NAUTILUS_SCRIPT_CURRENT_URI:-file://$PWD}
+path=${uri#file://localhost}
+path=${path#file://}
+dir=$(printf '%b' "$(printf '%s' "$path" | sed 's/%/\\x/g')")
+exec fcopy -p "$dir"

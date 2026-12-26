@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Maintainer: rimix
+# Template PKGBUILD for AUR: update the maintainer contact and checksum
+# (run `updpkgsums` after publishing a release tarball).
+pkgname=fcopy
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Copy files to the clipboard as real files, ready to paste in a file manager"
+arch=('x86_64' 'aarch64')
+url="https://github.com/Rimix98/fcopy"
+license=('GPL-3.0-or-later')
+depends=('gcc-libs')
+makedepends=('cargo')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+options=('!lto')
+
+build() {
+  cd "$pkgname-$pkgver"
+  cargo build --frozen --locked --release
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  cargo test --frozen --locked
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm0755 target/release/fcopy "$pkgdir/usr/bin/fcopy"
+  mkdir -p "$pkgdir/usr/share/man/man1" \
+    "$pkgdir/usr/share/bash-completion/completions" \
+    "$pkgdir/usr/share/zsh/site-functions" \
+    "$pkgdir/usr/share/fish/vendor_completions.d"
+  ./target/release/fcopy --man > "$pkgdir/usr/share/man/man1/fcopy.1"
+  ./target/release/fcopy --completions bash > "$pkgdir/usr/share/bash-completion/completions/fcopy"
+  ./target/release/fcopy --completions zsh > "$pkgdir/usr/share/zsh/site-functions/_fcopy"
+  ./target/release/fcopy --completions fish > "$pkgdir/usr/share/fish/vendor_completions.d/fcopy.fish"
+}

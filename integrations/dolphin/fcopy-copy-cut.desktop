@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Service
+ServiceTypes=KonqPopupMenu/Plugin
+MimeType=all/allfiles;inode/directory;
+Actions=fcopyCopy;fcopyCut;
+X-KDE-Priority=TopLevel
+Icon=edit-copy
+
+[Desktop Action fcopyCopy]
+Name=Copy with fcopy
+Icon=edit-copy
+Exec=fcopy %F
+
+[Desktop Action fcopyCut]
+Name=Cut with fcopy
+Icon=edit-cut
+Exec=fcopy --cut %F

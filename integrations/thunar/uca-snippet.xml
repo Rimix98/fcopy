@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Example Thunar custom actions (Edit > Configure Custom Actions, or merge the
+  <action> entries into ~/.config/Thunar/uca.xml).
+  - "Copy with fcopy" and "Cut with fcopy" work on any selection.
+  - "Paste with fcopy here" pastes into the directory containing the selection.
+  - "Paste with fcopy into folder" is meant for a single selected directory.
+-->
+<actions>
+  <action>
+    <icon>edit-copy</icon>
+    <name>Copy with fcopy</name>
+    <unique-id>fcopy-copy</unique-id>
+    <command>fcopy %F</command>
+    <description>Copy selected files to the clipboard as real files</description>
+    <patterns>*</patterns>
+    <directories/>
+    <audio-files/>
+    <image-files/>
+    <other-files/>
+    <text-files/>
+    <video-files/>
+  </action>
+  <action>
+    <icon>edit-cut</icon>
+    <name>Cut with fcopy</name>
+    <unique-id>fcopy-cut</unique-id>
+    <command>fcopy --cut %F</command>
+    <description>Cut selected files so the next fcopy paste moves them</description>
+    <patterns>*</patterns>
+    <directories/>
+    <audio-files/>
+    <image-files/>
+    <other-files/>
+    <text-files/>
+    <video-files/>
+  </action>
+  <action>
+    <icon>edit-paste</icon>
+    <name>Paste with fcopy here</name>
+    <unique-id>fcopy-paste</unique-id>
+    <command>fcopy -p %d</command>
+    <description>Paste clipboard files into the current directory</description>
+    <patterns>*</patterns>
+    <directories/>
+    <audio-files/>
+    <image-files/>
+    <other-files/>
+    <text-files/>
+    <video-files/>
+  </action>
+  <action>
+    <icon>edit-paste</icon>
+    <name>Paste with fcopy into folder</name>
+    <unique-id>fcopy-paste-into</unique-id>
+    <command>fcopy -p %f</command>
+    <description>Paste clipboard files into the selected folder</description>
+    <patterns>*</patterns>
+    <directories/>
+    <audio-files/>
+    <image-files/>
+    <other-files/>
+    <text-files/>
+    <video-files/>
+  </action>
+</actions>
