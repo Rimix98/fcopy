@@ -118,6 +118,9 @@ impl TempDir {
         ));
         let _ = fs::remove_dir_all(&path);
         fs::create_dir_all(&path).unwrap();
+        // Resolve /var -> /private/var on macOS (and similar symlinked temp
+        // directories) so output matches the canonical paths fcopy prints.
+        let path = fs::canonicalize(&path).unwrap();
         Self { path }
     }
 }
