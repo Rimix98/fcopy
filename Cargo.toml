@@ -6,7 +6,6 @@ description = "Copy files to the clipboard as real files, ready to paste anywher
 authors = ["rimix"]
 license = "GPL-3.0-or-later"
 repository = "https://github.com/Rimix98/fcopy"
-homepage = "https://github.com/Rimix98/fcopy"
 publish = false
 
 [dependencies]

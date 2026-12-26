@@ -216,6 +216,7 @@ impl TestEnv {
         self.run_in(&self.work, args)
     }
 
+    #[cfg(target_os = "linux")]
     fn run_os(&self, args: &[&OsStr]) -> Output {
         let mut command = self.base_command(OsStr::new(BIN), &self.work);
         command.args(args);
@@ -1667,6 +1668,49 @@ fn cut_folder_keeps_source_when_newer_skips_entries() {
     assert!(!env.clip.exists());
 }
 
+#[test]
+fn odd_character_names_roundtrip_through_clipboard() {
+    use std::os::unix::ffi::OsStringExt;
+
+    let env = TestEnv::new("oddnames");
+    let name = "odd %name\nline.txt";
+    fs::write(env.work.join(name), "bytes\n").unwrap();
+
+    let copy = env.run(&["--cut", name]);
+    assert!(copy.status.success(), "stderr: {}", stderr(&copy));
+    let expected_uri = format!(
+        "cut\nfile://{}/odd%20%25name%0Aline.txt\n",
+        env.work.display()
+    );
+    assert_eq!(
+        String::from_utf8_lossy(&fs::read(&env.clip).unwrap()),
+        expected_uri
+    );
+    assert_eq!(
+        fs::read_to_string(env.clip.with_extension("type")).unwrap(),
+        "x-special/gnome-copied-files"
+    );
+
+    let list = env.run(&["-l", "-0"]);
+    assert!(list.status.success(), "stderr: {}", stderr(&list));
+    let mut expected = env.work.join(name).into_os_string().into_vec();
+    expected.push(0);
+    assert_eq!(list.stdout, expected);
+
+    let dest = env.root.path.join("dest");
+    let paste = env.run(&["-p", dest.to_str().unwrap()]);
+    assert!(paste.status.success(), "stderr: {}", stderr(&paste));
+    assert_eq!(fs::read(dest.join(name)).unwrap(), b"bytes\n");
+    assert!(
+        !env.work.join(name).exists(),
+        "cut should remove the source"
+    );
+    assert!(!env.clip.exists());
+}
+
+// APFS (macOS CI) rejects non-UTF-8 file names, so raw-byte behavior is
+// tested on Linux where arbitrary byte names are allowed.
+#[cfg(target_os = "linux")]
 #[test]
 fn byte_unsafe_names_roundtrip_through_clipboard() {
     use std::os::unix::ffi::OsStringExt;

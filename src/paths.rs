@@ -648,6 +648,17 @@ mod tests {
         );
         #[cfg(unix)]
         {
+            // Newlines are legal in Unix names, but not on Windows.
+            let weird = dir.join("weird\nname.txt");
+            fs::write(&weird, b"").unwrap();
+            assert_eq!(
+                unique_path_avoiding(&weird, &[]).unwrap(),
+                dir.join("weird\nname (1).txt")
+            );
+        }
+        // APFS rejects non-UTF-8 names, so only exercise raw bytes on Linux.
+        #[cfg(target_os = "linux")]
+        {
             use std::os::unix::ffi::{OsStrExt, OsStringExt};
 
             let weird = dir.join(OsString::from_vec(b"caf\xe9".to_vec()));
